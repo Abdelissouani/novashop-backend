@@ -9,7 +9,6 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class DiscountStrategyTest {
-
     @Test
     void percentageStrategyTakesAPercentageOfTheSubtotal() {
         BigDecimal discount = new PercentageDiscountStrategy()
@@ -23,7 +22,7 @@ class DiscountStrategyTest {
         BigDecimal discount = new PercentageDiscountStrategy()
                 .calculate(new BigDecimal("99.99"), new BigDecimal("15"));
 
-        assertThat(discount).isEqualByComparingTo("15.00"); // 14.9985 arrondi au centime
+        assertThat(discount).isEqualByComparingTo("15.00");
     }
 
     @Test

@@ -1,4 +1,3 @@
-# Backend seul + PostgreSQL (le docker-compose complet front+back est dans le dossier parent).
 services:
   postgres:
     image: postgres:17-alpine

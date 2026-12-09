@@ -13,19 +13,11 @@ import jakarta.persistence.Version;
 
 import java.math.BigDecimal;
 
-/**
- * Entité JPA : une instance = une ligne de la table {@code products}.
- *
- * <p>Pas de setters publics : on modifie un produit uniquement par des méthodes qui ont un sens métier
- * ({@link #decreaseStock}, {@link #update}). C'est l'encapsulation : la règle « le stock ne devient jamais
- * négatif » est écrite à un seul endroit, ici, et personne ne peut la contourner.
- */
 @Entity
 @Table(name = "products")
 public class Product {
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // l'id est généré par PostgreSQL
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -33,7 +25,7 @@ public class Product {
 
     private String description;
 
-    @Enumerated(EnumType.STRING) // stocké en texte ("BOOKS") et non en numéro : lisible et robuste
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Category category;
 
@@ -43,14 +35,9 @@ public class Product {
     @Column(nullable = false)
     private int stock;
 
-    /**
-     * Verrouillage optimiste : Hibernate ajoute "WHERE version = ?" à chaque UPDATE.
-     * Si deux commandes modifient le même produit en même temps, la seconde échoue au lieu d'écraser la première.
-     */
     @Version
     private long version;
 
-    /** Constructeur vide exigé par JPA (Hibernate l'utilise pour recréer l'objet depuis la base). */
     protected Product() {
     }
 

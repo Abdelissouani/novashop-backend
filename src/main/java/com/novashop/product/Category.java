@@ -1,6 +1,5 @@
 package com.novashop.product;
 
-/** Catégories du catalogue. Un enum empêche toute catégorie inconnue d'entrer dans le système. */
 public enum Category {
     ELECTRONICS("Électronique"),
     COMPUTERS("Informatique"),

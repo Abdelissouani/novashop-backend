@@ -12,12 +12,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Test d'intégration de bout en bout : vraie requête HTTP (MockMvc) → contrôleur → service → JPA → PostgreSQL.
- * Il vérifie que toutes les couches fonctionnent ensemble, y compris les transactions.
- */
 class OrderApiIntegrationTest extends AbstractIntegrationTest {
-
     @Test
     void searchesProductsWithFilterSortAndPagination() throws Exception {
         mockMvc.perform(get("/api/products")
@@ -58,7 +53,7 @@ class OrderApiIntegrationTest extends AbstractIntegrationTest {
                         .content(orderJson(CASQUE, 2, "BIENVENUE10")))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.status").value("PENDING"))
-                .andExpect(jsonPath("$.total").value(1618.20)) // 1798 - 10 %
+                .andExpect(jsonPath("$.total").value(1618.20))
                 .andReturn().getResponse().getContentAsString();
         String reference = JsonPath.read(body, "$.reference");
 
@@ -77,7 +72,6 @@ class OrderApiIntegrationTest extends AbstractIntegrationTest {
         mockMvc.perform(get("/api/products/{id}", CASQUE)).andExpect(jsonPath("$.stock").value(25));
     }
 
-    /** La transaction est annulée : la montre (2 premiers articles OK) ne perd pas de stock. */
     @Test
     void insufficientStockRollsBackTheWholeOrder() throws Exception {
         mockMvc.perform(post("/api/orders")

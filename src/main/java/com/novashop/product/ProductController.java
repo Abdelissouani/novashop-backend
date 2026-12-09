@@ -23,30 +23,15 @@ import java.net.URI;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * API REST des produits. Le contrôleur ne fait que traduire HTTP ↔ appels au service :
- * aucune logique métier ici.
- *
- * <pre>
- * GET    /api/products?search=clean&category=BOOKS&page=0&size=12&sort=price,asc
- * GET    /api/products/{id}
- * GET    /api/products/categories
- * POST   /api/products          → 201 Created + en-tête Location
- * PUT    /api/products/{id}
- * DELETE /api/products/{id}     → 204 No Content
- * </pre>
- */
 @RestController
 @RequestMapping("/api/products")
 public class ProductController {
-
     private final ProductService productService;
 
     public ProductController(ProductService productService) {
         this.productService = productService;
     }
 
-    /** Spring construit l'objet Pageable à partir des paramètres ?page=&size=&sort= de l'URL. */
     @GetMapping
     public PageResponse<ProductResponse> search(@RequestParam(required = false) String search,
                                                 @RequestParam(required = false) Category category,

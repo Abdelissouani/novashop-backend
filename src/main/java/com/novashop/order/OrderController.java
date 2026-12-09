@@ -21,19 +21,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/**
- * <pre>
- * POST  /api/orders/quote               → totaux du panier (avec code promo)
- * POST  /api/orders                     → 201, crée la commande
- * GET   /api/orders?page=0              → liste paginée, plus récentes d'abord
- * GET   /api/orders/{reference}
- * PATCH /api/orders/{reference}/status  → {"status": "SHIPPED"}
- * </pre>
- */
 @RestController
 @RequestMapping("/api/orders")
 public class OrderController {
-
     private final OrderService orderService;
 
     public OrderController(OrderService orderService) {

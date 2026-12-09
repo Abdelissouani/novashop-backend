@@ -21,14 +21,9 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/**
- * Une commande et ses lignes. La commande calcule elle-même ses totaux et contrôle ses changements de statut :
- * on ne peut pas mettre un total ou un statut incohérent depuis l'extérieur.
- */
 @Entity
-@Table(name = "orders") // "order" est un mot réservé en SQL
+@Table(name = "orders")
 public class Order {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -67,10 +62,6 @@ public class Order {
     @Version
     private long version;
 
-    /**
-     * Relation 1 commande → N lignes. cascade = ALL : sauvegarder la commande sauvegarde ses lignes.
-     * orphanRemoval : retirer une ligne de la liste la supprime en base.
-     */
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<OrderLine> lines = new ArrayList<>();
 
@@ -153,7 +144,6 @@ public class Order {
         return createdAt;
     }
 
-    /** Liste en lecture seule : on ajoute une ligne uniquement via addLine (qui met les totaux à jour). */
     public List<OrderLine> getLines() {
         return Collections.unmodifiableList(lines);
     }

@@ -17,7 +17,6 @@ jobs:
           java-version: "21"
           cache: maven
 
-      # Compile et lance tous les tests (unitaires, Mockito, web, intégration sur PostgreSQL embarqué)
       - name: Build & tests
         run: ./mvnw -B verify
 

@@ -5,9 +5,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Test paramétré : chaque ligne du CSV est un cas de test. */
 class OrderStatusTest {
-
     @ParameterizedTest(name = "{0} → {1} : {2}")
     @CsvSource({
             "PENDING,   CONFIRMED, true",

@@ -1,5 +1,3 @@
--- Données de démonstration : catalogue et codes promo.
-
 INSERT INTO products (name, description, category, price, stock)
 VALUES ('Casque Bluetooth NovaSound', 'Casque sans fil à réduction de bruit active, 30 h d''autonomie.', 'ELECTRONICS', 899.00, 25),
        ('Enceinte portable Boom Mini', 'Enceinte étanche IPX7, son 360°, 12 h d''autonomie.', 'ELECTRONICS', 349.00, 40),

@@ -5,10 +5,8 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
-/** -X MAD sur le total. */
 @Component
 public class FixedAmountDiscountStrategy implements DiscountStrategy {
-
     @Override
     public PromotionType type() {
         return PromotionType.FIXED_AMOUNT;

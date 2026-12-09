@@ -10,9 +10,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** On construit le calculateur à la main, comme Spring le ferait : en lui passant la liste des stratégies. */
 class DiscountCalculatorTest {
-
     private final DiscountCalculator calculator = new DiscountCalculator(
             List.of(new PercentageDiscountStrategy(), new FixedAmountDiscountStrategy()));
 

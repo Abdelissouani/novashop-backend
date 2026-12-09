@@ -17,15 +17,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
-/**
- * Passage et suivi des commandes.
- *
- * <p>Single Responsibility : ce service orchestre ; il ne calcule pas les remises (PromotionService)
- * et ne gère pas la règle du stock (Product.decreaseStock).
- */
 @Service
 public class OrderService {
-
     private final OrderRepository orderRepository;
     private final ProductService productService;
     private final PromotionService promotionService;
@@ -37,7 +30,6 @@ public class OrderService {
         this.promotionService = promotionService;
     }
 
-    /** Calcule les totaux d'un panier sans rien enregistrer (affichage du panier). */
     @Transactional(readOnly = true)
     public QuoteResponse quote(QuoteRequest request) {
         BigDecimal subtotal = BigDecimal.ZERO;
@@ -49,10 +41,6 @@ public class OrderService {
         return new QuoteResponse(subtotal, discount, subtotal.subtract(discount), normalize(request.promoCode()));
     }
 
-    /**
-     * Passe une commande. {@code @Transactional} : TOUT réussit ou RIEN n'est enregistré.
-     * Si le 3e produit manque de stock, le stock des 2 premiers n'est pas décrémenté (rollback).
-     */
     @Transactional
     public OrderResponse placeOrder(CreateOrderRequest request) {
         Order order = new Order(request.customerName().trim(), request.customerEmail().trim(),
@@ -60,7 +48,7 @@ public class OrderService {
 
         for (OrderItemRequest item : request.items()) {
             Product product = productService.findEntity(item.productId());
-            product.decreaseStock(item.quantity()); // lève InsufficientStockException → rollback
+            product.decreaseStock(item.quantity());
             order.addLine(product, item.quantity());
         }
 
@@ -80,7 +68,6 @@ public class OrderService {
         return OrderResponse.from(findEntity(reference));
     }
 
-    /** Change le statut. Une commande annulée rend ses articles au stock. */
     @Transactional
     public OrderResponse changeStatus(String reference, OrderStatus next) {
         Order order = findEntity(reference);

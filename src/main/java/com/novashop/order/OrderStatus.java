@@ -2,15 +2,6 @@ package com.novashop.order;
 
 import java.util.List;
 
-/**
- * Cycle de vie d'une commande :
- * <pre>
- * PENDING ──► CONFIRMED ──► SHIPPED ──► DELIVERED
- *    │            │
- *    └────────────┴──► CANCELLED
- * </pre>
- * Les transitions autorisées sont écrites à un seul endroit : ici.
- */
 public enum OrderStatus {
     PENDING, CONFIRMED, SHIPPED, DELIVERED, CANCELLED;
 

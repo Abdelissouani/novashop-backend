@@ -6,10 +6,8 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
-/** -X % du sous-total. {@code @Component} : Spring crée cette classe et l'enregistre comme bean. */
 @Component
 public class PercentageDiscountStrategy implements DiscountStrategy {
-
     private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 
     @Override

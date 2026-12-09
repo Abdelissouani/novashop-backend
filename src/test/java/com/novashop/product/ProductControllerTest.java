@@ -21,14 +21,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Test de la couche web SEULE ({@code @WebMvcTest}) : Spring ne démarre que les contrôleurs, la sérialisation JSON,
- * la validation et le GlobalExceptionHandler. Le service est remplacé par un mock Mockito ({@code @MockitoBean}).
- * On vérifie le contrat HTTP : URL, codes de statut, JSON, messages d'erreur.
- */
 @WebMvcTest(ProductController.class)
 class ProductControllerTest {
-
     @Autowired
     private MockMvc mockMvc;
 
@@ -80,6 +74,6 @@ class ProductControllerTest {
                 .andExpect(jsonPath("$.errors.name").value("Le nom est obligatoire"))
                 .andExpect(jsonPath("$.errors.price").value("Le prix doit être positif"));
 
-        verify(productService, never()).create(any()); // le service n'est jamais appelé
+        verify(productService, never()).create(any());
     }
 }

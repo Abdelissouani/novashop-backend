@@ -25,13 +25,8 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-/**
- * Teste la logique d'OrderService sans base de données : les dépendances sont des mocks.
- * C'est possible grâce à l'inversion de dépendances : le service reçoit ses dépendances par le constructeur.
- */
 @ExtendWith(MockitoExtension.class)
 class OrderServiceTest {
-
     @Mock
     private OrderRepository orderRepository;
 

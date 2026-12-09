@@ -9,11 +9,6 @@ import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
 
-/**
- * Corps de requête pour créer ou modifier un produit (DTO = Data Transfer Object).
- * Les annotations de validation sont vérifiées par Spring grâce à {@code @Valid} dans le contrôleur :
- * si une règle échoue, le contrôleur n'est même pas appelé et le client reçoit un 400.
- */
 public record ProductRequest(
         @NotBlank(message = "Le nom est obligatoire")
         @Size(max = 150, message = "150 caractères maximum")

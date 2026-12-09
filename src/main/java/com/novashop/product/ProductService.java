@@ -8,16 +8,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Logique métier des produits.
- *
- * <p><b>Injection par constructeur</b> : Spring voit que le constructeur demande un ProductRepository
- * et lui passe le bean correspondant. Pas de {@code @Autowired} nécessaire, le champ est {@code final},
- * et on peut tester la classe sans Spring : {@code new ProductService(mockRepository)}.
- */
 @Service
 public class ProductService {
-
     private final ProductRepository productRepository;
 
     public ProductService(ProductRepository productRepository) {
@@ -35,10 +27,6 @@ public class ProductService {
         return ProductResponse.from(findEntity(id));
     }
 
-    /**
-     * Renvoie l'entité elle-même (et non un DTO) : utilisé par OrderService, qui doit modifier le stock.
-     * Dans une transaction, l'entité est « managed » : ses modifications sont enregistrées automatiquement au commit.
-     */
     public Product findEntity(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Produit introuvable : " + id));
@@ -55,7 +43,7 @@ public class ProductService {
     public ProductResponse update(Long id, ProductRequest request) {
         Product product = findEntity(id);
         product.update(request.name(), request.description(), request.category(), request.price(), request.stock());
-        // Pas besoin d'appeler save() : Hibernate détecte la modification ("dirty checking") et fait l'UPDATE au commit.
+
         return ProductResponse.from(product);
     }
 

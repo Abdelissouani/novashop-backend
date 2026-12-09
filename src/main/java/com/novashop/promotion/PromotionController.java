@@ -9,7 +9,6 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/promotions")
 public class PromotionController {
-
     private final PromotionService promotionService;
 
     public PromotionController(PromotionService promotionService) {

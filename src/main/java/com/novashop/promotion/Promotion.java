@@ -11,11 +11,9 @@ import jakarta.persistence.Table;
 
 import java.math.BigDecimal;
 
-/** Un code promo. La promotion connaît ses conditions ; le calcul du montant est délégué à une stratégie. */
 @Entity
 @Table(name = "promotions")
 public class Promotion {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

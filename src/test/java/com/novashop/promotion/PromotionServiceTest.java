@@ -16,13 +16,8 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-/**
- * Test unitaire avec Mockito : le repository et le calculateur sont des faux objets dont on décide le comportement.
- * {@code @InjectMocks} crée le PromotionService en lui passant les mocks par son constructeur.
- */
 @ExtendWith(MockitoExtension.class)
 class PromotionServiceTest {
-
     @Mock
     private PromotionRepository promotionRepository;
 

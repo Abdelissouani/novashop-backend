@@ -1,6 +1,3 @@
-# Blueprint Render : base PostgreSQL managée + API en conteneur Docker (offres gratuites).
-# Render > New > Blueprint > sélectionner ce dépôt. Renseigner ensuite CORS_ALLOWED_ORIGINS
-# avec l'URL du frontend (ex : https://novashop.vercel.app).
 databases:
   - name: novashop-db
     plan: free

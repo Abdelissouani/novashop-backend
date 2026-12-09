@@ -8,9 +8,7 @@ import java.math.BigDecimal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Test unitaire pur : pas de Spring, pas de base de données. Il s'exécute en quelques millisecondes. */
 class ProductTest {
-
     private final Product product = new Product("Clean Code", "Livre", Category.BOOKS, new BigDecimal("390.00"), 5);
 
     @Test
@@ -26,7 +24,7 @@ class ProductTest {
                 .isInstanceOf(InsufficientStockException.class)
                 .hasMessageContaining("5 disponible(s), 6 demandé(s)");
 
-        assertThat(product.getStock()).isEqualTo(5); // le stock n'a pas bougé
+        assertThat(product.getStock()).isEqualTo(5);
     }
 
     @Test

@@ -11,7 +11,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class OrderTest {
-
     private final Product casque = new Product("Casque", null, Category.ELECTRONICS, new BigDecimal("899.00"), 10);
     private final Product livre = new Product("Clean Code", null, Category.BOOKS, new BigDecimal("390.00"), 10);
 
@@ -30,7 +29,7 @@ class OrderTest {
         order.addLine(livre, 2);
         order.applyDiscount("MOINS50", new BigDecimal("50"));
 
-        assertThat(order.getSubtotal()).isEqualByComparingTo("1679.00"); // 899 + 2 × 390
+        assertThat(order.getSubtotal()).isEqualByComparingTo("1679.00");
         assertThat(order.getTotal()).isEqualByComparingTo("1629.00");
         assertThat(order.getLines()).hasSize(2);
         assertThat(order.getLines().get(1).getUnitPrice()).isEqualByComparingTo("390.00");
