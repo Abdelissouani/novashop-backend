@@ -1,0 +1,30 @@
+# Backend seul + PostgreSQL (le docker-compose complet front+back est dans le dossier parent).
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: novashop
+      POSTGRES_USER: novashop
+      POSTGRES_PASSWORD: novashop
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U novashop -d novashop"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: .
+    environment:
+      DB_HOST: postgres
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:

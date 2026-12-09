@@ -1,0 +1,36 @@
+# Configuration de l'application. Syntaxe ${VARIABLE:valeur} : on lit la variable d'environnement VARIABLE,
+# et si elle n'existe pas on prend la valeur par défaut (pratique en local, configurable en production).
+spring:
+  application:
+    name: novashop
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:novashop}
+    username: ${DB_USER:novashop}
+    password: ${DB_PASSWORD:novashop}
+  jpa:
+    # Ferme la session Hibernate à la fin du service : aucune requête SQL cachée depuis le contrôleur.
+    open-in-view: false
+    hibernate:
+      # Flyway crée les tables ; Hibernate vérifie seulement que les entités correspondent au schéma.
+      ddl-auto: validate
+  data:
+    web:
+      pageable:
+        max-page-size: 50 # un client ne peut pas demander ?size=1000000
+
+server:
+  port: ${PORT:8080}
+
+novashop:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
